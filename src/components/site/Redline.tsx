@@ -78,7 +78,7 @@ export function Redline({
       {note && (
         <span
           aria-hidden="true"
-          className="absolute -top-7 left-full ml-2 hidden whitespace-nowrap font-display text-base italic tracking-normal text-redline md:block"
+          className="absolute bottom-[0.3em] left-full ml-6 hidden whitespace-nowrap font-display text-base italic tracking-normal text-redline md:block"
           style={{ fontVariationSettings: '"opsz" 14' }}
         >
           {note}

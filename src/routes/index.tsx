@@ -30,7 +30,7 @@ function Home() {
           <Eyebrow>A school by ArkonMade · Kigali</Eyebrow>
           <Eyebrow className="hidden md:block">Design · Development</Eyebrow>
         </div>
-        <h1 className="mt-10 font-display text-[clamp(3.2rem,10.5vw,10rem)] font-normal leading-[0.88]">
+        <h1 className="mt-10 font-display text-[clamp(4rem,10.5vw,10rem)] font-normal leading-[0.88]">
           Make things
           <br />
           that <Redline mark="circle" note="— the whole point">work.</Redline>
