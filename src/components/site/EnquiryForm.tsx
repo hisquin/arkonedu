@@ -64,7 +64,17 @@ export function EnquiryForm({ kind, defaultTrack }: { kind: Kind; defaultTrack?:
       return;
     }
     setStatus("sending");
-    const { error } = await supabase.from("enquiries").insert({ kind, ...parsed.data });
+    const p = parsed.data;
+    const { error } = await supabase.from("enquiries").insert({
+      kind,
+      full_name: p.full_name,
+      email: p.email,
+      phone: p.phone ?? null,
+      track: p.track ?? null,
+      background: p.background ?? null,
+      organisation: p.organisation ?? null,
+      message: p.message ?? null,
+    });
     if (error) {
       console.error(error);
       setStatus("error");
