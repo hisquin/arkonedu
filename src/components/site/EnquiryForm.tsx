@@ -30,7 +30,7 @@ function Label({ htmlFor, children, optional }: { htmlFor: string; children: str
   );
 }
 
-export function EnquiryForm({ kind, defaultTrack }: { kind: Kind; defaultTrack?: "product-design" | "product-development" }) {
+export function EnquiryForm({ kind, defaultTrack }: { kind: Kind; defaultTrack?: "product-design" | "product-development" | undefined }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [track, setTrack] = useState<string>(defaultTrack ?? "");

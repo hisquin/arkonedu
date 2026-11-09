@@ -11,7 +11,7 @@ type Search = { track?: "product-design" | "product-development" };
 
 export const Route = createFileRoute("/apply")({
   validateSearch: (s: Record<string, unknown>): Search =>
-    s.track === "product-design" || s.track === "product-development" ? { track: s.track } : {},
+    s["track"] === "product-design" || s["track"] === "product-development" ? { track: s["track"] } : {},
   head: () => ({
     meta: [
       { title },

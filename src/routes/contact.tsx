@@ -9,7 +9,7 @@ const description = "Questions about Arkon School, or interested in partnering w
 type Search = { topic?: "partnership" };
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (s: Record<string, unknown>): Search => (s.topic === "partnership" ? { topic: "partnership" } : {}),
+  validateSearch: (s: Record<string, unknown>): Search => (s["topic"] === "partnership" ? { topic: "partnership" } : {}),
   head: () => ({
     meta: [
       { title },
