@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductDesignRouteImport } from './routes/product-design'
+import { Route as ProductDevelopmentRouteImport } from './routes/product-development'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductDesignRoute = ProductDesignRouteImport.update({
+  id: '/product-design',
+  path: '/product-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductDevelopmentRoute = ProductDevelopmentRouteImport.update({
+  id: '/product-development',
+  path: '/product-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/product-design': typeof ProductDesignRoute
+  '/product-development': typeof ProductDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/product-design': typeof ProductDesignRoute
+  '/product-development': typeof ProductDevelopmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/product-design': typeof ProductDesignRoute
+  '/product-development': typeof ProductDevelopmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/product-design' | '/product-development'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/product-design' | '/product-development'
+  id: '__root__' | '/' | '/product-design' | '/product-development'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProductDesignRoute: typeof ProductDesignRoute
+  ProductDevelopmentRoute: typeof ProductDevelopmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product-design': {
+      id: '/product-design'
+      path: '/product-design'
+      fullPath: '/product-design'
+      preLoaderRoute: typeof ProductDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product-development': {
+      id: '/product-development'
+      path: '/product-development'
+      fullPath: '/product-development'
+      preLoaderRoute: typeof ProductDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProductDesignRoute: ProductDesignRoute,
+  ProductDevelopmentRoute: ProductDevelopmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
