@@ -10,12 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as ApproachRouteImport } from './routes/approach'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProductDesignRouteImport } from './routes/product-design'
 import { Route as ProductDevelopmentRouteImport } from './routes/product-development'
+import { Route as StudioRouteImport } from './routes/studio'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplyRoute = ApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApproachRoute = ApproachRouteImport.update({
+  id: '/approach',
+  path: '/approach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductDesignRoute = ProductDesignRouteImport.update({
@@ -28,35 +47,78 @@ const ProductDevelopmentRoute = ProductDevelopmentRouteImport.update({
   path: '/product-development',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/apply': typeof ApplyRoute
+  '/approach': typeof ApproachRoute
+  '/contact': typeof ContactRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
+  '/studio': typeof StudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/apply': typeof ApplyRoute
+  '/approach': typeof ApproachRoute
+  '/contact': typeof ContactRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
+  '/studio': typeof StudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/apply': typeof ApplyRoute
+  '/approach': typeof ApproachRoute
+  '/contact': typeof ContactRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
+  '/studio': typeof StudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/product-design' | '/product-development'
+  fullPaths:
+    | '/'
+    | '/apply'
+    | '/approach'
+    | '/contact'
+    | '/product-design'
+    | '/product-development'
+    | '/studio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/product-design' | '/product-development'
-  id: '__root__' | '/' | '/product-design' | '/product-development'
+  to:
+    | '/'
+    | '/apply'
+    | '/approach'
+    | '/contact'
+    | '/product-design'
+    | '/product-development'
+    | '/studio'
+  id:
+    | '__root__'
+    | '/'
+    | '/apply'
+    | '/approach'
+    | '/contact'
+    | '/product-design'
+    | '/product-development'
+    | '/studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApplyRoute: typeof ApplyRoute
+  ApproachRoute: typeof ApproachRoute
+  ContactRoute: typeof ContactRoute
   ProductDesignRoute: typeof ProductDesignRoute
   ProductDevelopmentRoute: typeof ProductDevelopmentRoute
+  StudioRoute: typeof StudioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +128,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apply': {
+      id: '/apply'
+      path: '/apply'
+      fullPath: '/apply'
+      preLoaderRoute: typeof ApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/approach': {
+      id: '/approach'
+      path: '/approach'
+      fullPath: '/approach'
+      preLoaderRoute: typeof ApproachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product-design': {
@@ -82,13 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApplyRoute: ApplyRoute,
+  ApproachRoute: ApproachRoute,
+  ContactRoute: ContactRoute,
   ProductDesignRoute: ProductDesignRoute,
   ProductDevelopmentRoute: ProductDevelopmentRoute,
+  StudioRoute: StudioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

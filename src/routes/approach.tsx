@@ -32,7 +32,7 @@ function Approach() {
       <section className={`${container} pt-14 md:pt-24`}>
         <Eyebrow>How we teach</Eyebrow>
         <h1 className="mt-6 max-w-[14ch] font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.92]">
-          The draft is <Redline mark="strike">finished</Redline> never the last one.
+          Good work is <Redline mark="circle">revised,</Redline> not just finished.
         </h1>
         <p className="mt-12 max-w-2xl text-xl leading-relaxed md:text-2xl">
           We teach through projects, guided practice, mentorship and constructive critique. You spend most of your time
