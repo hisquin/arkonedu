@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site enquiries (interest, contact, partnership) insert into the `enquiries` table from the browser; RLS allows insert only, so never call `.select()` after insert. Why: no public read access to applicant data.
+- The "redline" (hand-drawn critique marks in `src/components/site/Redline.tsx`) is the brand's signature device; use the single accent token `redline` only for marks, notes and hovers. Why: restrained one-accent identity.
