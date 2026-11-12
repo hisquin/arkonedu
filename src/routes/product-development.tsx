@@ -13,6 +13,8 @@ export const Route = createFileRoute("/product-development")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <DisciplinePage d={d} />,
@@ -38,7 +40,7 @@ const d: Discipline = {
   outcomes: [
     "Deployed products people can open and use",
     "Code repositories that show how you work",
-    "At least one product built with no-code or low-code tools",
+    "Products built with no-code or low-code tools",
     "A working AI feature integrated into a real application",
   ],
   suits: [
