@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
+@source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -60,6 +60,7 @@
   --border: oklch(0.205 0.014 60 / 16%);
   --input: oklch(0.205 0.014 60 / 30%);
   --ring: var(--redline);
+  --hero-scrim: oklch(0.16 0.008 60 / 72%);
 }
 
 @layer base {
@@ -89,7 +90,7 @@
 @utility font-display {
   font-family: var(--font-display);
   font-variation-settings: "opsz" 144, "SOFT" 50;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 @utility grain {
@@ -138,3 +139,10 @@
     transition: none;
   }
 }
+
+/* Compact opening keeps course discovery within reach on every screen. */
+.home-opening { min-height: 360px; }
+.home-shade { background: var(--hero-scrim); }
+.reveal { opacity: 1; transform: none; transition: none; }
+.redline-path { stroke-dashoffset: 0; transition: none; }
+@media (max-width: 639px) { .home-opening { min-height: 365px; } }

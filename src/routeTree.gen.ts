@@ -10,9 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as ApproachRouteImport } from './routes/approach'
+import { Route as CohortsRouteImport } from './routes/cohorts'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ProductDesignRouteImport } from './routes/product-design'
 import { Route as ProductDevelopmentRouteImport } from './routes/product-development'
 import { Route as StudioRouteImport } from './routes/studio'
@@ -20,6 +23,11 @@ import { Route as StudioRouteImport } from './routes/studio'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApplyRoute = ApplyRouteImport.update({
@@ -32,9 +40,19 @@ const ApproachRoute = ApproachRouteImport.update({
   path: '/approach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CohortsRoute = CohortsRouteImport.update({
+  id: '/cohorts',
+  path: '/cohorts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesRoute = CoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductDesignRoute = ProductDesignRouteImport.update({
@@ -55,18 +73,24 @@ const StudioRoute = StudioRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/apply': typeof ApplyRoute
   '/approach': typeof ApproachRoute
+  '/cohorts': typeof CohortsRoute
   '/contact': typeof ContactRoute
+  '/courses': typeof CoursesRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/studio': typeof StudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/apply': typeof ApplyRoute
   '/approach': typeof ApproachRoute
+  '/cohorts': typeof CohortsRoute
   '/contact': typeof ContactRoute
+  '/courses': typeof CoursesRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/studio': typeof StudioRoute
@@ -74,9 +98,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/apply': typeof ApplyRoute
   '/approach': typeof ApproachRoute
+  '/cohorts': typeof CohortsRoute
   '/contact': typeof ContactRoute
+  '/courses': typeof CoursesRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/studio': typeof StudioRoute
@@ -85,27 +112,36 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/apply'
     | '/approach'
+    | '/cohorts'
     | '/contact'
+    | '/courses'
     | '/product-design'
     | '/product-development'
     | '/studio'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/apply'
     | '/approach'
+    | '/cohorts'
     | '/contact'
+    | '/courses'
     | '/product-design'
     | '/product-development'
     | '/studio'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/apply'
     | '/approach'
+    | '/cohorts'
     | '/contact'
+    | '/courses'
     | '/product-design'
     | '/product-development'
     | '/studio'
@@ -113,9 +149,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ApplyRoute: typeof ApplyRoute
   ApproachRoute: typeof ApproachRoute
+  CohortsRoute: typeof CohortsRoute
   ContactRoute: typeof ContactRoute
+  CoursesRoute: typeof CoursesRoute
   ProductDesignRoute: typeof ProductDesignRoute
   ProductDevelopmentRoute: typeof ProductDevelopmentRoute
   StudioRoute: typeof StudioRoute
@@ -128,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apply': {
@@ -144,11 +190,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApproachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cohorts': {
+      id: '/cohorts'
+      path: '/cohorts'
+      fullPath: '/cohorts'
+      preLoaderRoute: typeof CohortsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses': {
+      id: '/courses'
+      path: '/courses'
+      fullPath: '/courses'
+      preLoaderRoute: typeof CoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product-design': {
@@ -177,9 +237,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ApplyRoute: ApplyRoute,
   ApproachRoute: ApproachRoute,
+  CohortsRoute: CohortsRoute,
   ContactRoute: ContactRoute,
+  CoursesRoute: CoursesRoute,
   ProductDesignRoute: ProductDesignRoute,
   ProductDevelopmentRoute: ProductDevelopmentRoute,
   StudioRoute: StudioRoute,

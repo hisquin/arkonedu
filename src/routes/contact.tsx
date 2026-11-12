@@ -1,56 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { container, Eyebrow } from "@/components/site/Blocks";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
-const title = "Contact Arkon School — Kigali, Rwanda";
-const description = "Questions about Arkon School, or interested in partnering with the school? Send us a message.";
-
+const title = "Contact Arkon School — Questions & Partnerships";
+const description = "Ask Arkon School about courses and upcoming intakes, or discuss a partnership. Send a message to our team in Kigali, Rwanda.";
 type Search = { topic?: "partnership" };
-
 export const Route = createFileRoute("/contact")({
-  validateSearch: (s: Record<string, unknown>): Search => (s["topic"] === "partnership" ? { topic: "partnership" } : {}),
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
-  component: Contact,
+  validateSearch: (s: Record<string, unknown>): Search => s.topic === "partnership" ? { topic: "partnership" } : {},
+  head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Contact,
 });
-
 function Contact() {
   const { topic } = Route.useSearch();
   const kind = topic === "partnership" ? "partnership" : "contact";
-  const tab = (active: boolean) =>
-    cn("border-b-2 pb-2 transition-colors", active ? "border-redline text-foreground" : "border-transparent text-muted-foreground hover:text-foreground");
-  return (
-    <section className={`${container} grid gap-16 py-14 md:grid-cols-12 md:py-24`}>
-      <div className="md:col-span-4">
-        <Eyebrow>Contact</Eyebrow>
-        <h1 className="mt-6 font-display text-5xl leading-[0.95] md:text-7xl">Write to us.</h1>
-        <p className="mt-10 text-muted-foreground">
-          Arkon School is based in Kigali, Rwanda. Send a question about the school or the programmes, or tell us how
-          you'd like to work together. We reply by email.
-        </p>
-        <p className="mt-6 text-sm text-muted-foreground">
-          Want to be told when enrolment opens?{" "}
-          <Link to="/apply" className="text-foreground underline underline-offset-4">Register interest</Link> instead.
-        </p>
-      </div>
-      <div className="md:col-span-7 md:col-start-6">
-        <div role="tablist" aria-label="Reason for contact" className="mb-12 flex gap-8 text-sm font-medium">
-          <Link to="/contact" role="tab" aria-selected={kind === "contact"} className={tab(kind === "contact")}>
-            General question
-          </Link>
-          <Link to="/contact" search={{ topic: "partnership" }} role="tab" aria-selected={kind === "partnership"} className={tab(kind === "partnership")}>
-            Partnership
-          </Link>
-        </div>
-        <EnquiryForm key={kind} kind={kind} />
-      </div>
-    </section>
-  );
+  return <section className={`${container} grid gap-8 py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 md:py-14`}>
+    <div><Eyebrow>Kigali, Rwanda</Eyebrow><h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Contact the school</h1><p className="mt-5 max-w-md leading-relaxed text-muted-foreground">Ask about a course, an upcoming intake, or working with the school. We’ll reply by email.</p><p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">Want to know when applications open? <Link to="/apply" className="font-medium text-foreground underline underline-offset-4 hover:text-redline">Register your interest</Link>.</p></div>
+    <div className="max-w-2xl"><nav aria-label="Reason for contact" className="mb-7 flex flex-wrap gap-2"><Button variant={kind === "contact" ? "default" : "outline"} asChild><Link to="/contact" aria-current={kind === "contact" ? "page" : undefined}>General question</Link></Button><Button variant={kind === "partnership" ? "default" : "outline"} asChild><Link to="/contact" search={{ topic: "partnership" }} aria-current={kind === "partnership" ? "page" : undefined}>Partnership</Link></Button></nav><EnquiryForm key={kind} kind={kind} /></div>
+  </section>;
 }
