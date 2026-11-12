@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { container, CtaBand, Eyebrow, PendingNote } from "./Blocks";
-import { MarginNote, Redline, Reveal } from "./Redline";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { container, Eyebrow } from "./Blocks";
+import { Button } from "@/components/ui/button";
 
 export type Discipline = {
   slug: "product-design" | "product-development";
@@ -18,100 +18,26 @@ export type Discipline = {
 };
 
 export function DisciplinePage({ d }: { d: Discipline }) {
-  return (
-    <>
-      <section className={`${container} pt-14 md:pt-24`}>
-        <Eyebrow>Discipline — {d.scope}</Eyebrow>
-        <h1 className="mt-6 max-w-[15ch] font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.92]">
-          {d.headline[0]} <Redline mark="circle" note={d.note}>{d.headline[1]}</Redline> {d.headline[2]}
-        </h1>
-        <div className="mt-12 grid gap-10 md:grid-cols-12">
-          <p className="text-xl leading-relaxed md:col-span-6 md:text-2xl">{d.intro}</p>
-          <div className="md:col-span-4 md:col-start-9">
-            <PendingNote>
-              Duration, schedule, fees and start dates will be published here once confirmed.{" "}
-              <Link to="/apply" search={{}} className="font-medium text-foreground underline underline-offset-4">
-                Register interest
-              </Link>{" "}
-              to be told first.
-            </PendingNote>
-          </div>
-        </div>
-      </section>
-
-      <figure className="mt-20 md:mt-28">
-        <img
-          src={d.image.src}
-          alt={d.image.alt}
-          width={d.image.w}
-          height={d.image.h}
-          className="h-[52vh] max-h-[640px] w-full object-cover md:h-[72vh]"
-        />
-      </figure>
-
-      <section className={`${container} py-24 md:py-32`}>
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">What you'll learn to do</h2>
-            <MarginNote className="mt-6 max-w-xs">Every topic is practised on a project, then reviewed.</MarginNote>
-          </div>
-          <ol className="md:col-span-7 md:col-start-6">
-            {d.areas.map((a, i) => (
-              <Reveal as="li" key={a.title} className="grid grid-cols-[3rem_1fr] gap-x-4 border-t py-7 last:border-b">
-                <span className="font-display text-xl text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="font-display text-2xl md:text-3xl">{a.title}</h3>
-                  <p className="mt-2 max-w-xl text-muted-foreground">{a.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="grain bg-foreground text-background">
-        <div className={`${container} relative grid gap-14 py-24 md:grid-cols-2 md:py-32`}>
-          <div>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">
-              You leave with work you can <span className="italic text-redline">show</span>, not just a certificate.
-            </h2>
-          </div>
-          <ul className="space-y-5 text-lg">
-            {d.outcomes.map((o) => (
-              <li key={o} className="flex gap-4 border-b border-background/15 pb-5">
-                <span aria-hidden className="mt-3 h-px w-6 shrink-0 bg-redline" />
-                {o}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={`${container} py-24 md:py-32`}>
-        <div className="grid gap-12 md:grid-cols-12">
-          <h2 className="font-display text-4xl md:col-span-5 md:text-5xl">This suits you if…</h2>
-          <ul className="space-y-4 text-xl md:col-span-6 md:col-start-7">
-            {d.suits.map((s) => (
-              <li key={s} className="border-t pt-4">{s}</li>
-            ))}
-          </ul>
-        </div>
-        <Link
-          to={d.other.to}
-          className="group mt-20 flex items-center justify-between border-y py-8 font-display text-3xl transition-colors hover:text-redline md:text-5xl"
-        >
-          <span>
-            <span className="block font-sans text-xs uppercase tracking-[0.24em] text-muted-foreground">The other discipline</span>
-            {d.other.label}
-          </span>
-          <ArrowRight className="size-8 transition-transform group-hover:translate-x-2" aria-hidden />
-        </Link>
-      </section>
-
-      <CtaBand
-        title={<>Interested in {d.name}?</>}
-        body="Leave your details. We'll contact you when programme dates and the application process are confirmed."
-      />
-    </>
-  );
+  return <section className={`${container} py-8 md:py-12`}>
+    <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-2 text-sm text-muted-foreground"><Link to="/courses" className="hover:text-redline">Courses</Link><ChevronRight className="size-3" aria-hidden /><span aria-current="page">{d.name}</span></nav>
+    <Eyebrow>{d.scope}</Eyebrow>
+    <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">{d.name}</h1>
+    <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{d.intro}</p>
+    <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="min-w-0">
+        <img src={d.image.src} alt={d.image.alt} width={d.image.w} height={d.image.h} className="h-56 w-full object-cover sm:h-72" />
+        <section className="mt-8" aria-labelledby="learn-title"><h2 id="learn-title" className="font-display text-3xl">What you’ll learn</h2><ol className="mt-4">{d.areas.map((a, i) => <li key={a.title} className="grid grid-cols-[2rem_1fr] gap-3 border-b py-4"><span className="pt-1 text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><div><h3 className="text-base font-semibold">{a.title}</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{a.body}</p></div></li>)}</ol></section>
+        <section className="mt-8"><h2 className="font-display text-3xl">The work you’ll develop</h2><ul className="mt-4 space-y-3">{d.outcomes.map((outcome) => <li key={outcome} className="flex gap-3 text-sm leading-relaxed"><ArrowRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />{outcome}</li>)}</ul></section>
+        <section className="mt-8"><h2 className="font-display text-3xl">Who it’s for</h2><ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">{d.suits.map((s) => <li key={s}>{s}</li>)}</ul></section>
+      </div>
+      <aside className="order-first border-y py-6 lg:sticky lg:top-24 lg:order-none" aria-label="Programme information">
+        <h2 className="font-display text-2xl">Programme at a glance</h2>
+        <dl className="mt-4 text-sm">{[["Enrollment", "Interest registration only"], ["Next intake", "Not announced"], ["Duration", "To be confirmed"], ["Schedule", "To be confirmed"], ["Learning format", "To be confirmed"], ["Fees", "To be confirmed"], ["Entry requirements", "To be confirmed"]].map(([label, value]) => <div key={label} className="flex justify-between gap-4 border-b py-3"><dt className="text-muted-foreground">{label}</dt><dd className="text-right">{value}</dd></div>)}</dl>
+        <Button asChild className="mt-5 w-full"><Link to="/apply" search={{ track: d.slug }}>Register interest <ArrowRight aria-hidden /></Link></Button>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Free, with no commitment. Applications are not yet open.</p>
+        <Link to="/cohorts" className="mt-5 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-redline">Intake information <ArrowRight className="size-4" aria-hidden /></Link>
+      </aside>
+    </div>
+    <div className="mt-10 flex flex-col justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center"><p className="text-sm text-muted-foreground">Considering a different path?</p><div className="flex flex-wrap gap-5"><Link to={d.other.to} className="inline-flex items-center gap-2 text-sm font-medium hover:text-redline">{d.other.label}<ArrowRight className="size-4" aria-hidden /></Link><Link to="/courses" className="text-sm underline underline-offset-4 hover:text-redline">Compare courses</Link></div></div>
+  </section>;
 }
