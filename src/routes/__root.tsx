@@ -12,7 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { reportError } from "../lib/report-error";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { SiteMotion } from "@/components/site/SiteMotion";
 import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {
@@ -37,6 +39,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportError(error, { source: "react_error_boundary" });
   }, [error]);
 
   return (
@@ -117,6 +120,17 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    const onError = (event: ErrorEvent) => reportError(event.error ?? event.message, { source: "window_error" });
+    const onRejection = (event: PromiseRejectionEvent) => reportError(event.reason, { source: "unhandled_rejection" });
+    window.addEventListener("error", onError);
+    window.addEventListener("unhandledrejection", onRejection);
+    return () => {
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onRejection);
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
@@ -125,6 +139,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <SiteMotion />
     </QueryClientProvider>
   );
 }

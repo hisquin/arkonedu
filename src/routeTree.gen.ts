@@ -16,9 +16,11 @@ import { Route as ApproachRouteImport } from './routes/approach'
 import { Route as CohortsRouteImport } from './routes/cohorts'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductDesignRouteImport } from './routes/product-design'
 import { Route as ProductDevelopmentRouteImport } from './routes/product-development'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as ApiClientErrorRouteImport } from './routes/api.client-error'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,6 +57,11 @@ const CoursesRoute = CoursesRouteImport.update({
   path: '/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductDesignRoute = ProductDesignRouteImport.update({
   id: '/product-design',
   path: '/product-design',
@@ -70,6 +77,11 @@ const StudioRoute = StudioRouteImport.update({
   path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiClientErrorRoute = ApiClientErrorRouteImport.update({
+  id: '/api/client-error',
+  path: '/api/client-error',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -79,9 +91,11 @@ export interface FileRoutesByFullPath {
   '/cohorts': typeof CohortsRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
+  '/privacy': typeof PrivacyRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/studio': typeof StudioRoute
+  '/api/client-error': typeof ApiClientErrorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,9 +105,11 @@ export interface FileRoutesByTo {
   '/cohorts': typeof CohortsRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
+  '/privacy': typeof PrivacyRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/studio': typeof StudioRoute
+  '/api/client-error': typeof ApiClientErrorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,9 +120,11 @@ export interface FileRoutesById {
   '/cohorts': typeof CohortsRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
+  '/privacy': typeof PrivacyRoute
   '/product-design': typeof ProductDesignRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/studio': typeof StudioRoute
+  '/api/client-error': typeof ApiClientErrorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,9 +136,11 @@ export interface FileRouteTypes {
     | '/cohorts'
     | '/contact'
     | '/courses'
+    | '/privacy'
     | '/product-design'
     | '/product-development'
     | '/studio'
+    | '/api/client-error'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -130,9 +150,11 @@ export interface FileRouteTypes {
     | '/cohorts'
     | '/contact'
     | '/courses'
+    | '/privacy'
     | '/product-design'
     | '/product-development'
     | '/studio'
+    | '/api/client-error'
   id:
     | '__root__'
     | '/'
@@ -142,9 +164,11 @@ export interface FileRouteTypes {
     | '/cohorts'
     | '/contact'
     | '/courses'
+    | '/privacy'
     | '/product-design'
     | '/product-development'
     | '/studio'
+    | '/api/client-error'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -155,9 +179,11 @@ export interface RootRouteChildren {
   CohortsRoute: typeof CohortsRoute
   ContactRoute: typeof ContactRoute
   CoursesRoute: typeof CoursesRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProductDesignRoute: typeof ProductDesignRoute
   ProductDevelopmentRoute: typeof ProductDevelopmentRoute
   StudioRoute: typeof StudioRoute
+  ApiClientErrorRoute: typeof ApiClientErrorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -211,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product-design': {
       id: '/product-design'
       path: '/product-design'
@@ -232,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/client-error': {
+      id: '/api/client-error'
+      path: '/api/client-error'
+      fullPath: '/api/client-error'
+      preLoaderRoute: typeof ApiClientErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -243,9 +283,11 @@ const rootRouteChildren: RootRouteChildren = {
   CohortsRoute: CohortsRoute,
   ContactRoute: ContactRoute,
   CoursesRoute: CoursesRoute,
+  PrivacyRoute: PrivacyRoute,
   ProductDesignRoute: ProductDesignRoute,
   ProductDevelopmentRoute: ProductDevelopmentRoute,
   StudioRoute: StudioRoute,
+  ApiClientErrorRoute: ApiClientErrorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

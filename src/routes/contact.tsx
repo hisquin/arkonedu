@@ -7,7 +7,7 @@ const title = "Contact Arkon School — Questions & Partnerships";
 const description = "Ask Arkon School about courses and upcoming intakes, or discuss a partnership. Send a message to our team in Kigali, Rwanda.";
 type Search = { topic?: "partnership" };
 export const Route = createFileRoute("/contact")({
-  validateSearch: (s: Record<string, unknown>): Search => s.topic === "partnership" ? { topic: "partnership" } : {},
+  validateSearch: (s: Record<string, unknown>): Search => s["topic"] === "partnership" ? { topic: "partnership" } : {},
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Contact,
 });
 function Contact() {

@@ -116,33 +116,32 @@
   stroke-dashoffset: 0;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal.is-drawn {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .redline-path {
     transition: none;
     stroke-dashoffset: 0;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 /* Compact opening keeps course discovery within reach on every screen. */
 .home-opening { min-height: 360px; }
 .home-shade { background: var(--hero-scrim); }
-.reveal { opacity: 1; transform: none; transition: none; }
-.redline-path { stroke-dashoffset: 0; transition: none; }
 @media (max-width: 639px) { .home-opening { min-height: 365px; } }

@@ -88,20 +88,23 @@ export function Redline({
   );
 }
 
-/** Fades content up when it scrolls into view (disabled for reduced motion). */
+/**
+ * Marks content for the GSAP ScrollTrigger fade-up in `SiteMotion`.
+ * Without JavaScript the content simply stays visible.
+ */
 export function Reveal({
   children,
   className,
   as: Tag = "div",
+  delay,
 }: {
   children: ReactNode;
   className?: string;
   as?: "div" | "section" | "li" | "p";
+  delay?: number;
 }) {
-  const [ref, seen] = useInView<HTMLDivElement>();
   return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag ref={ref as any} className={cn("reveal", seen && "is-drawn", className)}>
+    <Tag data-reveal="" data-reveal-delay={delay} className={className}>
       {children}
     </Tag>
   );

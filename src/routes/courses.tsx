@@ -11,8 +11,8 @@ const description = "Explore and compare Arkon School’s two learning paths: Pr
 
 export const Route = createFileRoute("/courses")({
   validateSearch: (s: Record<string, unknown>): SearchState => ({
-    ...(typeof s.q === "string" && s.q.trim() ? { q: s.q.slice(0, 100) } : {}),
-    ...(s.track === "product-design" || s.track === "product-development" ? { track: s.track } : {}),
+    ...(typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].slice(0, 100) } : {}),
+    ...(s["track"] === "product-design" || s["track"] === "product-development" ? { track: s["track"] } : {}),
   }),
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Courses,
@@ -23,6 +23,12 @@ function Courses() {
   const navigate = Route.useNavigate();
   const results = filterCourses(q, track);
   const clear = () => navigate({ search: {}, replace: true, resetScroll: false });
+  const updateSearch = (next: { q?: string | undefined; track?: CourseFilter | undefined }) =>
+    navigate({
+      search: { ...(next.q ? { q: next.q } : {}), ...(next.track ? { track: next.track } : {}) },
+      replace: true,
+      resetScroll: false,
+    });
   return (
     <section className={`${container} py-10 md:py-14`}>
       <Eyebrow>Our courses</Eyebrow>
@@ -32,12 +38,12 @@ function Courses() {
         <div className="relative w-full sm:max-w-sm">
           <label htmlFor="course-search" className="mb-2 block text-sm font-medium">Search courses</label>
           <Search className="absolute bottom-3.5 left-3 size-4 text-muted-foreground" aria-hidden />
-          <input id="course-search" type="search" value={q} placeholder="Course or topic" maxLength={100} onChange={(e) => navigate({ search: { q: e.target.value || undefined, track: track === "all" ? undefined : track }, replace: true, resetScroll: false })} className="h-11 w-full rounded-md border border-input bg-card pl-10 pr-10 text-sm" />
-          {q && <Button variant="ghost" size="icon" aria-label="Clear search" className="absolute bottom-0 right-0" onClick={() => navigate({ search: { track: track === "all" ? undefined : track }, replace: true, resetScroll: false })}><X aria-hidden /></Button>}
+          <input id="course-search" type="search" value={q} placeholder="Course or topic" maxLength={100} onChange={(e) => updateSearch({ q: e.target.value, track: track === "all" ? undefined : track })} className="h-11 w-full rounded-md border border-input bg-card pl-10 pr-10 text-sm" />
+          {q && <Button variant="ghost" size="icon" aria-label="Clear search" className="absolute bottom-0 right-0" onClick={() => updateSearch({ track: track === "all" ? undefined : track })}><X aria-hidden /></Button>}
         </div>
         <div className="w-full sm:w-64">
           <label htmlFor="course-filter" className="mb-2 block text-sm font-medium">Learning track</label>
-          <select id="course-filter" value={track} onChange={(e) => navigate({ search: { q: q || undefined, track: e.target.value === "all" ? undefined : e.target.value as CourseFilter }, replace: true, resetScroll: false })} className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm">
+          <select id="course-filter" value={track} onChange={(e) => updateSearch({ q, track: e.target.value === "all" ? undefined : (e.target.value as CourseFilter) })} className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm">
             <option value="all">All courses</option><option value="product-design">Product Design</option><option value="product-development">Product Development</option>
           </select>
         </div>

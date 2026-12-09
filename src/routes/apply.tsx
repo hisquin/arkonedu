@@ -7,7 +7,7 @@ const title = "Register interest — Arkon School";
 const description = "Join the interest list for Product Design or Product Development at Arkon School. No fee or commitment; we’ll contact you when programme details and applications are confirmed.";
 type Search = { track?: "product-design" | "product-development" };
 export const Route = createFileRoute("/apply")({
-  validateSearch: (s: Record<string, unknown>): Search => s.track === "product-design" || s.track === "product-development" ? { track: s.track } : {},
+  validateSearch: (s: Record<string, unknown>): Search => s["track"] === "product-design" || s["track"] === "product-development" ? { track: s["track"] } : {},
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Apply,
 });
 function Apply() {
